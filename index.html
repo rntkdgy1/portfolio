@@ -1,205 +1,275 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="ko">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>포트폴리오</title>
-<script>
-/* ------------------------------------------------------------------
-   여기부터 "내용 끝" 표시까지만 고칩니다.
-   - 따옴표(" ") 안의 글자만 바꿉니다. 따옴표, 쉼표, 괄호는 그대로 둡니다.
-   - 항목을 늘리려면 { ... }, 한 덩어리를 복사해서 바로 아래에 붙입니다.
-   - 항목을 줄이려면 { ... }, 한 덩어리를 통째로 지웁니다.
-   - 고친 뒤 저장하고 브라우저에서 새로고침하면 바로 반영됩니다.
-   - 화면이 하얗게 비면 따옴표나 쉼표가 빠진 곳이 있는지 확인합니다.
------------------------------------------------------------------- */
-const 내용 = {
-  // 강조색. 비워 두면 시안의 기본 색을 씁니다. 예: "#1f4fd8"
-  강조색: "",
-
-  이름: "구상효",
-  영문이름: "Sanghyo Koo",
-  직함: "안양대학교 통계데이터사이언스학과",
-  // 한 줄 소개는 짧은 한 문장. 예: "질문에서 시작해, 숫자로 답합니다."
-  한줄소개: "실거래 데이터로 선택의 비용을 계산합니다.",
-  // 분야는 가운뎃점으로 나열. 예: "데이터 분석가 지망 · 수요 예측, 회귀분석 · R, Python, SQL"
-  분야: "데이터 분석가/사이언티스트 지망 · 회귀 예측 모델링, 비용 비교 분석 · Python, scikit-learn, statsmodels",
-  소개글: "국토교통부 원룸 월세 실거래 896건으로 월세 예측 모델을 만들었습니다. 예측한 월세와 공공 자료로 자취와 통학의 한 달 비용을 비교했습니다. 데이터 분석가 또는 데이터 사이언티스트 직무에 지원합니다.",
-  // 사진 파일을 이 HTML 파일과 같은 폴더에 두고 파일 이름을 적습니다. 비워 두면 이름 첫 글자가 나옵니다.
-  사진: "",
-
-  // 프로젝트 수, 수상, 자격증, 전공 학점, 현장실습 중 세 가지. 두 가지만 써도 됩니다.
-  숫자: [
-    { 값: "896건", 설명: "분석한 월세 실거래" },
-    { 값: "7.1만원", 설명: "월세 예측 평균 오차(MAE)" },
-    { 값: "95%", 설명: "주 4일 통학이 더 싼 방·역 조합" }
-  ],
-
-  프로젝트제목: "프로젝트",
-  프로젝트: [
-    {
-      제목: "실거래 월세 예측으로 본 안양대 주거 선택 분석",
-      구분: "캡스톤디자인",
-      기간: "2026학년도 2학기",
-      요약: "실거래 월세를 예측해 자취와 통학의 한 달 비용을 비교했습니다.",
-      세부: [
-        ["문제", "안양대 신입생이 자취와 통학 중 한 달 비용이 적은 쪽을 고르도록 돕습니다. 이동 시간은 2026년 최저시급(10,320원)으로 환산해 비용에 넣었습니다."],
-        ["자료", "국토교통부 원룸 월세 실거래 896행 9열을 썼습니다. 대상은 안양시 만안구의 보증금 3,000만원 이하, 12평 이하 계약입니다. 수도권 지하철 577개 역의 안양역까지 시간·요금(4열)을 더했습니다. 생활비는 통계청 가계동향조사 2025년 4분기, 버스 요금은 경기도·안양시 자료를 썼습니다."],
-        ["방법", "계약면적은 평으로, 건축년도는 연식으로 바꿨습니다. 후보 변수 7종을 하나씩 더해 랜덤포레스트 반복 교차검증 RMSE를 비교했고, 평·연식·동만 남겼습니다. 평균 기준선, 선형회귀, 랜덤포레스트, 그래디언트 부스팅을 70:30 분할과 5겹 그리드서치로 비교했습니다. 평가 지표는 RMSE와 MAE입니다."],
-        ["결과", "그래디언트 부스팅의 평가 RMSE는 9.79만원으로, 평균 기준선 11.10만원보다 1.31만원 낮았습니다. 평가 MAE는 7.1만원으로, 평균 예측 8.4만원보다 1.3만원 낮았습니다. 방 896개와 역 577개의 조합(약 51만 개) 중 95%에서 주 4일 통학이 더 쌌습니다."],
-        ["내 역할", "3인 팀 프로젝트입니다. 데이터 수집을 맡았습니다. 월세 예측 모델링을 맡았습니다. 대시보드 제작을 맡았습니다."]
-      ],
-      링크: "https://claude.ai/artifact/8rKHhQvASt7VxsdxQKCXLZ",
-      링크이름: "대시보드 보기"
-    }
-  ],
-
-  역량제목: "분석 도구",
-  역량: [
-    { 이름: "언어", 항목: ["Python", "R", "SQL"] },
-    { 이름: "분석 방법", 항목: ["선형회귀(OLS)", "랜덤포레스트", "그래디언트 부스팅", "교차검증·그리드서치"] },
-    { 이름: "도구", 항목: ["pandas", "NumPy", "scikit-learn", "statsmodels", "seaborn", "Jupyter", "Git"] }
-  ],
-
-  이력제목: "학력·자격증",
-  이력: [
-    { 기간: "2016.3 – 2027.2", 제목: "통계데이터사이언스학과 학사", 기관: "안양대학교", 설명: "2026학년도 2학기 통계데이터캡스톤디자인을 수강했습니다." },
-    { 기간: "", 제목: "데이터분석 준전문가(ADsP)", 기관: "한국데이터산업진흥원", 설명: "" },
-    { 기간: "", 제목: "SQL 개발자(SQLD)", 기관: "한국데이터산업진흥원", 설명: "" },
-    { 기간: "", 제목: "빅데이터분석기사", 기관: "한국데이터산업진흥원", 설명: "" },
-    { 기간: "", 제목: "정보처리기사", 기관: "한국산업인력공단", 설명: "" }
-  ],
-
-  // 주소가 없는 항목은 { ... }, 한 덩어리를 통째로 지웁니다.
-  연락처: [
-    { 이름: "이메일", 표시: "rntkdgy1@naver.com", 주소: "mailto:rntkdgy1@naver.com" }
-  ]
-};
-/* ------------------------------ 내용 끝 ------------------------------ */
-</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>구상효 | 데이터 분석가 포트폴리오</title>
+<meta name="description" content="실거래 데이터로 월세를 예측하고 비용을 비교하는 데이터 분석가 구상효의 포트폴리오">
 <style>
-:root { --accent: #1f4fd8; --bg: #faf7f0; --ink: #1c1b19; --sub: #6b665d; --line: #ddd6c8; }
-* { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
-body { margin: 0; background: var(--bg); color: var(--ink); line-height: 1.75; word-break: keep-all;
-  font-family: "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif; font-size: 16px; }
-a { color: var(--accent); text-decoration: none; }
-a:hover { text-decoration: underline; }
-.wrap { max-width: 760px; margin: 0 auto; padding: 0 24px; }
-nav { position: sticky; top: 0; background: rgba(250, 247, 240, .94); border-bottom: 1px solid var(--line); z-index: 5; }
-nav .wrap { display: flex; gap: 22px; padding-top: 12px; padding-bottom: 12px; font-size: 14px; flex-wrap: wrap; }
-nav a { color: var(--sub); }
-nav .me { color: var(--ink); font-weight: 700; margin-right: auto; }
-header { padding: 72px 0 48px; display: flex; gap: 36px; align-items: center; }
-.photo { width: 148px; height: 190px; object-fit: cover; border-radius: 2px; flex: none; }
-.photo-empty { display: flex; align-items: center; justify-content: center; background: var(--accent); color: #fff; font-size: 56px; }
-.serif { font-family: "AppleMyungjo", "Nanum Myeongjo", "Batang", serif; }
-h1 { font-size: 44px; line-height: 1.2; margin: 0; letter-spacing: -.01em; }
-h1 small { display: block; font-size: 16px; color: var(--sub); font-weight: 400; margin-top: 6px; font-family: "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; }
-.role { margin: 14px 0 0; color: var(--accent); font-weight: 700; font-size: 15px; }
-.lead { font-size: 22px; line-height: 1.6; margin: 0 0 14px; }
-.field { font-size: 15px; font-weight: 700; margin: 0 0 14px; }
-.intro { color: var(--sub); margin: 0; }
-.stats { display: flex; gap: 0; margin: 40px 0 0; border-top: 2px solid var(--ink); border-bottom: 1px solid var(--line); }
-.stats div { flex: 1; padding: 18px 0; }
-.stats b { display: block; font-size: 28px; color: var(--accent); }
-.stats span { font-size: 14px; color: var(--sub); }
-section { padding: 56px 0 8px; }
-h2 { font-size: 14px; letter-spacing: .12em; color: var(--sub); margin: 0 0 20px; padding-bottom: 10px; border-bottom: 2px solid var(--ink); font-weight: 700; }
-h2 i { font-style: normal; color: var(--accent); margin-right: 10px; }
-.item { padding: 22px 0; border-bottom: 1px solid var(--line); }
-.item .meta { font-size: 13px; color: var(--sub); display: flex; gap: 12px; }
-.item .meta b { color: var(--accent); }
-.item h3 { font-size: 20px; line-height: 1.45; margin: 6px 0 6px; }
-.item p { margin: 0 0 10px; }
-.detail { display: grid; grid-template-columns: 76px 1fr; gap: 4px 14px; margin: 10px 0; font-size: 14.5px; }
-.detail dt { color: var(--sub); }
-.detail dd { margin: 0; }
-.more { font-size: 14px; font-weight: 700; }
-.group { display: grid; grid-template-columns: 180px 1fr; gap: 16px; padding: 16px 0; border-bottom: 1px solid var(--line); }
-.group h3 { margin: 0; font-size: 16px; }
-.group ul { margin: 0; padding: 0; list-style: none; }
-.group li { padding-left: 14px; position: relative; }
-.group li::before { content: ""; position: absolute; left: 0; top: .8em; width: 5px; height: 5px; background: var(--accent); border-radius: 50%; }
-.row { display: grid; grid-template-columns: 150px 1fr; gap: 16px; padding: 13px 0; border-bottom: 1px solid var(--line); }
-.row .when { color: var(--sub); font-size: 14px; padding-top: 2px; }
-.row b { display: block; }
-.row span { color: var(--sub); font-size: 14.5px; display: block; }
-.contact { list-style: none; padding: 0; margin: 0; }
-.contact li { display: grid; grid-template-columns: 150px 1fr; gap: 16px; padding: 10px 0; border-bottom: 1px solid var(--line); }
-.c-name { color: var(--sub); font-size: 14px; }
-footer { padding: 48px 0 64px; color: var(--sub); font-size: 13px; }
-@media (max-width: 600px) {
-  header { flex-direction: column; align-items: flex-start; padding-top: 40px; }
-  h1 { font-size: 34px; } .lead { font-size: 19px; }
-  .group, .row, .contact li { grid-template-columns: 1fr; gap: 2px; }
-  .stats { flex-wrap: wrap; } .stats div { flex: 1 1 50%; }
-}
+  :root {
+    --ink: #1c2430;
+    --ink-soft: #4a5566;
+    --muted: #7b8594;
+    --line: #e3e7ec;
+    --bg: #f7f8fa;
+    --card: #ffffff;
+    --accent: #1f5fbf;
+    --accent-soft: #e8f0fb;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", system-ui, sans-serif;
+    color: var(--ink);
+    background: var(--bg);
+    line-height: 1.7;
+    word-break: keep-all;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap { max-width: 880px; margin: 0 auto; padding: 56px 24px 72px; }
+
+  /* 소개 */
+  .hero {
+    display: grid;
+    grid-template-columns: 168px 1fr;
+    gap: 36px;
+    align-items: center;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 36px;
+  }
+  .photo {
+    width: 168px; height: 210px;
+    border-radius: 12px;
+    background: var(--accent-soft);
+    overflow: hidden;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .photo .initial { font-size: 56px; font-weight: 700; color: var(--accent); }
+  .role { font-size: 14px; font-weight: 700; color: var(--accent); letter-spacing: .02em; }
+  .hero h1 { font-size: 28px; line-height: 1.4; margin: 6px 0 4px; letter-spacing: -0.02em; }
+  .hero .name-en { color: var(--muted); font-size: 15px; }
+  .contact { margin-top: 18px; display: flex; flex-wrap: wrap; gap: 10px; }
+  .chip {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-size: 14px; color: var(--ink-soft);
+    border: 1px solid var(--line); border-radius: 999px;
+    padding: 6px 14px; text-decoration: none; background: #fff;
+  }
+  .chip:hover { border-color: var(--accent); color: var(--accent); }
+
+  .summary {
+    margin-top: 20px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 28px 36px;
+  }
+  .summary ol { padding-left: 20px; display: grid; gap: 10px; }
+  .summary li { color: var(--ink-soft); }
+  .summary li::marker { color: var(--accent); font-weight: 700; }
+
+  /* 섹션 */
+  section.block {
+    display: grid;
+    grid-template-columns: 140px 1fr;
+    gap: 28px;
+    padding: 36px 0;
+    border-bottom: 1px solid var(--line);
+  }
+  section.block:last-of-type { border-bottom: none; }
+  section.block > h2 { font-size: 19px; letter-spacing: -0.01em; padding-top: 2px; }
+  .row-head { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; flex-wrap: wrap; }
+  .row-head strong { font-size: 17px; }
+  .date { color: var(--muted); font-size: 14px; white-space: nowrap; }
+  .sub { color: var(--ink-soft); margin-top: 2px; }
+  ul.dots { margin-top: 10px; padding-left: 18px; display: grid; gap: 6px; color: var(--ink-soft); }
+  ul.dots li::marker { color: var(--muted); }
+
+  /* 프로젝트 */
+  .project {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 28px;
+  }
+  .kpis { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 18px 0 6px; }
+  .kpi { background: var(--accent-soft); border-radius: 10px; padding: 14px 16px; }
+  .kpi b { display: block; font-size: 22px; color: var(--accent); letter-spacing: -0.02em; }
+  .kpi span { font-size: 13px; color: var(--ink-soft); }
+  .label {
+    display: inline-block; margin-top: 20px;
+    font-size: 13px; font-weight: 700; color: var(--accent);
+    background: var(--accent-soft); border-radius: 6px; padding: 2px 10px;
+  }
+  .btn {
+    display: inline-block; margin-top: 22px;
+    background: var(--accent); color: #fff; text-decoration: none;
+    font-weight: 600; font-size: 15px;
+    padding: 11px 20px; border-radius: 10px;
+  }
+  .btn:hover { filter: brightness(1.08); }
+
+  /* 기술 */
+  .skills { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  .skills h3 { font-size: 15px; color: var(--muted); margin-bottom: 10px; }
+  .skill { display: flex; justify-content: space-between; gap: 12px; padding: 8px 0; border-bottom: 1px dashed var(--line); }
+  .skill:last-child { border-bottom: none; }
+  .stars { color: var(--accent); letter-spacing: 2px; white-space: nowrap; }
+  .stars small { color: var(--muted); letter-spacing: 0; margin-left: 6px; }
+
+  /* 자격증 */
+  .cert + .cert { margin-top: 16px; }
+
+  footer { text-align: center; color: var(--muted); font-size: 13px; margin-top: 40px; }
+
+  @media (max-width: 680px) {
+    .wrap { padding: 28px 16px 48px; }
+    .hero { grid-template-columns: 1fr; text-align: center; padding: 28px 22px; gap: 20px; }
+    .photo { margin: 0 auto; width: 132px; height: 165px; }
+    .hero h1 { font-size: 22px; }
+    .contact { justify-content: center; }
+    .summary { padding: 22px 22px; }
+    section.block { grid-template-columns: 1fr; gap: 14px; padding: 28px 0; }
+    .project { padding: 20px; }
+    .kpis { grid-template-columns: 1fr; }
+    .skills { grid-template-columns: 1fr; }
+  }
 </style>
 </head>
 <body>
-<div id="page"></div>
-<script>
-// 아래는 화면을 그리는 부분입니다. 고치지 않아도 됩니다.
-const 글 = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-const 목록 = (a, f) => (a || []).map(f).join("");
-if (내용.강조색) document.documentElement.style.setProperty("--accent", 내용.강조색);
-document.title = 내용.이름 + " 포트폴리오";
-const 사진 = () => 내용.사진
-  ? `<img class="photo" src="${글(내용.사진)}" alt="${글(내용.이름)} 사진">`
-  : `<div class="photo photo-empty">${글((내용.이름 || "").slice(0, 1))}</div>`;
-const 분야 = () => 내용.분야 ? `<p class="field">${글(내용.분야)}</p>` : "";
-const 세부표 = p => (p.세부 && p.세부.length)
-  ? `<dl class="detail">${목록(p.세부, d => `<dt>${글(d[0])}</dt><dd>${글(d[1])}</dd>`)}</dl>` : "";
-const 링크 = p => p.링크
-  ? `<a class="more" href="${글(p.링크)}" target="_blank" rel="noopener">${글(p.링크이름 || "자세히 보기")} ↗</a>` : "";
-const 연락처 = () => 목록(내용.연락처, c =>
-  `<li><span class="c-name">${글(c.이름)}</span><a href="${글(c.주소)}" target="_blank" rel="noopener">${글(c.표시)}</a></li>`);
-document.getElementById("page").innerHTML = `
-<nav><div class="wrap">
-  <a class="me" href="#top">${글(내용.이름)}</a>
-  <a href="#work">${글(내용.프로젝트제목)}</a><a href="#skill">${글(내용.역량제목)}</a>
-  <a href="#record">${글(내용.이력제목)}</a><a href="#contact">연락처</a>
-</div></nav>
-<div class="wrap" id="top">
-  <header>
-    ${사진()}
+<main class="wrap">
+
+  <!-- 소개 -->
+  <header class="hero">
+    <div class="photo">
+      <img src="photo.jpg" alt="구상효 사진" id="photo">
+    </div>
     <div>
-      <h1 class="serif">${글(내용.이름)}<small>${글(내용.영문이름)}</small></h1>
-      <p class="role">${글(내용.직함)}</p>
+      <p class="role">데이터 분석가 지원</p>
+      <h1>실거래 데이터로 월세를 예측하고<br>비용을 비교하는 데이터 분석가 구상효입니다.</h1>
+      <p class="name-en">Sanghyo Koo</p>
+      <div class="contact">
+        <a class="chip" href="mailto:rntkdgy1@naver.com">✉ rntkdgy1@naver.com</a>
+      </div>
     </div>
   </header>
-  <p class="lead serif">${글(내용.한줄소개)}</p>
-  ${분야()}
-  <p class="intro">${글(내용.소개글)}</p>
-  <div class="stats">${목록(내용.숫자, n => `<div><b class="serif">${글(n.값)}</b><span>${글(n.설명)}</span></div>`)}</div>
 
-  <section id="work">
-    <h2><i>01</i>${글(내용.프로젝트제목)}</h2>
-    ${목록(내용.프로젝트, p => `<article class="item">
-      <div class="meta"><b>${글(p.구분)}</b><span>${글(p.기간)}</span></div>
-      <h3 class="serif">${글(p.제목)}</h3>
-      <p>${글(p.요약)}</p>
-      ${세부표(p)}${링크(p)}
-    </article>`)}
+  <div class="summary">
+    <ol>
+      <li>국토교통부 월세 실거래 896건으로 월세 예측 모델을 만들어 평가 자료 MAE 7.1만원을 기록했습니다. 평균 기준선(8.4만원)보다 1.3만원 낮은 오차입니다.</li>
+      <li>3인 캡스톤 팀에서 데이터 수집, 월세 예측 모델링, 대시보드 제작을 맡았습니다.</li>
+      <li>ADsP, SQLD를 취득하며 통계·SQL·데이터 처리 기초를 직접 다졌습니다.</li>
+    </ol>
+  </div>
+
+  <!-- 학력 -->
+  <section class="block">
+    <h2>학력</h2>
+    <div>
+      <div class="row-head">
+        <strong>안양대학교</strong>
+        <span class="date">2016.03 – 2027.02 (졸업 예정)</span>
+      </div>
+      <p class="sub">통계데이터사이언스학과 | GPA 4.05 / 4.5</p>
+      <ul class="dots">
+        <li>2026학년도 2학기 통계데이터캡스톤디자인에서 3인 팀으로 월세 예측·주거 비용 비교 프로젝트를 수행했습니다.</li>
+      </ul>
+    </div>
   </section>
 
-  <section id="skill">
-    <h2><i>02</i>${글(내용.역량제목)}</h2>
-    ${목록(내용.역량, g => `<div class="group"><h3>${글(g.이름)}</h3><ul>${목록(g.항목, x => `<li>${글(x)}</li>`)}</ul></div>`)}
+  <!-- 프로젝트 -->
+  <section class="block">
+    <h2>프로젝트</h2>
+    <div class="project">
+      <div class="row-head">
+        <strong>실거래 월세 예측으로 본 안양대 주거 선택 분석</strong>
+        <span class="date">2026학년도 2학기 · 캡스톤디자인</span>
+      </div>
+
+      <div class="kpis">
+        <div class="kpi"><b>896건</b><span>분석한 월세 실거래</span></div>
+        <div class="kpi"><b>MAE 7.1만원</b><span>평균 기준선 대비 1.3만원 낮음</span></div>
+        <div class="kpi"><b>95%</b><span>주 4일 통학이 더 싼 조합</span></div>
+      </div>
+
+      <span class="label">배경</span>
+      <ul class="dots">
+        <li>안양대 신입생의 자취·통학 선택을 한 달 비용으로 비교하는 분석입니다.</li>
+        <li>처음 계획한 학생 개인 데이터 수집은 정답 라벨이 없고 표본이 부족해, 공공 집계 데이터와 명시한 가정으로 비용을 비교하는 구조로 바꿨습니다.</li>
+      </ul>
+
+      <span class="label">주요 작업</span>
+      <ul class="dots">
+        <li>3인 팀에서 데이터 수집, 월세 예측 모델링, 대시보드 제작을 맡았습니다.</li>
+        <li>국토교통부 원룸 월세 실거래 896건(안양시 만안구, 보증금 3,000만원 이하·12평 이하)과 수도권 지하철 577개 역의 안양역까지 시간·요금, 통계청 가계동향조사(2025년 4분기) 생활비를 사용했습니다.</li>
+        <li>후보 변수 7종을 하나씩 더하며 랜덤포레스트 반복 교차검증 RMSE를 비교해 평·연식·동만 남겼습니다.</li>
+        <li>평균 기준선, 선형회귀, 랜덤포레스트, 그래디언트 부스팅을 70:30 분할과 5겹 그리드서치로 비교했습니다.</li>
+        <li>이동 시간은 2026년 최저시급(10,320원)으로 환산해 통학 비용에 넣었습니다.</li>
+      </ul>
+
+      <span class="label">결과</span>
+      <ul class="dots">
+        <li>그래디언트 부스팅의 평가 자료 RMSE는 9.79만원으로 평균 기준선(11.10만원)보다 1.31만원 낮았습니다.</li>
+        <li>평가 자료 MAE는 7.1만원으로 평균 기준선(8.4만원)보다 1.3만원 낮았습니다.</li>
+        <li>실거래 896건과 역 577개의 조합(약 51만 개) 중 95%에서, 이동 시간을 최저시급으로 환산하면 주 4일 통학이 더 쌌습니다.</li>
+        <li>결과를 대시보드로 정리했습니다.</li>
+      </ul>
+
+      <a class="btn" href="https://claude.ai/artifact/8rKHhQvASt7VxsdxQKCXLZ" target="_blank" rel="noopener">대시보드 보기 →</a>
+    </div>
   </section>
 
-  <section id="record">
-    <h2><i>03</i>${글(내용.이력제목)}</h2>
-    ${목록(내용.이력, r => `<div class="row"><div class="when">${글(r.기간)}</div><div><b>${글(r.제목)}</b><span>${글(r.기관)}</span>${r.설명 ? `<span>${글(r.설명)}</span>` : ""}</div></div>`)}
+  <!-- 보유 기술 -->
+  <section class="block">
+    <h2>보유 기술</h2>
+    <div class="skills">
+      <div>
+        <h3>언어</h3>
+        <div class="skill"><span>Python</span><span class="stars">★★★★☆<small>중상</small></span></div>
+        <div class="skill"><span>SQL</span><span class="stars">★★★☆☆<small>중</small></span></div>
+        <div class="skill"><span>R</span><span class="stars">★★☆☆☆<small>하</small></span></div>
+      </div>
+      <div>
+        <h3>분석·ML / 도구</h3>
+        <div class="skill"><span>pandas · scikit-learn</span><span class="stars">★★★★☆<small>중상</small></span></div>
+        <div class="skill"><span>statsmodels · seaborn</span><span class="stars">★★★☆☆<small>중</small></span></div>
+        <div class="skill"><span>Jupyter · Git</span><span class="stars">★★☆☆☆<small>하</small></span></div>
+      </div>
+    </div>
   </section>
 
-  <section id="contact">
-    <h2><i>04</i>연락처</h2>
-    <ul class="contact">${연락처()}</ul>
+  <!-- 자격증 -->
+  <section class="block">
+    <h2>자격증</h2>
+    <div>
+      <div class="cert">
+        <div class="row-head"><strong>SQL 개발자(SQLD)</strong><span class="date">2026.12.04</span></div>
+        <p class="sub">한국데이터산업진흥원</p>
+      </div>
+      <div class="cert">
+        <div class="row-head"><strong>데이터분석 준전문가(ADsP)</strong><span class="date">2025.03.02</span></div>
+        <p class="sub">한국데이터산업진흥원</p>
+      </div>
+    </div>
   </section>
-  <footer>${글(내용.이름)} · ${글(내용.영문이름)}</footer>
-</div>`;
+
+  <footer>© 2026 구상효 · Sanghyo Koo</footer>
+</main>
+
+<script>
+  // 사진(photo.jpg)이 없으면 이름 첫 글자로 대신 표시합니다.
+  (function () {
+    var box = document.querySelector('.photo');
+    function fallback() {
+      box.innerHTML = '<span class="initial">구</span>';
+    }
+    var img = document.getElementById('photo');
+    if (!img || (img.complete && img.naturalWidth === 0)) fallback();
+    else img.addEventListener('error', fallback);
+  })();
 </script>
 </body>
 </html>
